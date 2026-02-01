@@ -18,8 +18,7 @@ class ProductTree:
         self.root: Optional[AVLNode] = None
         self._size = 0
         self._name_index = {} # Hash map for quick name search
-        self._category_index = {} # Hash map for quick category search
-
+    
     # ========== CRUD Operations ==========
     
     def insert(self, product) -> bool:
@@ -29,7 +28,7 @@ class ProductTree:
         
         self.root = self._insert(self.root, product)
         self._size += 1
-        self._update_indexes(product, 'add')
+        self._update_name_index(product, 'add')
         return True
 
     def search(self, product_id: int):
@@ -45,7 +44,6 @@ class ProductTree:
         
         # Store old values for index updates
         old_name = product.full_name()
-        old_category = getattr(product, 'category', None)
         old_id = product.product_id
         
         # Update all provided fields
@@ -53,8 +51,8 @@ class ProductTree:
             if hasattr(product, key):
                 setattr(product, key, value)
         
-        # Update indexes with new values
-        self._update_indexes(product, 'update', old_name=old_name, old_category=old_category)
+        # Update name index with new values
+        self._update_name_index(product, 'update', old_name=old_name)
         
         # If ID changed, remove old node and insert new one
         if 'product_id' in kwargs:
@@ -73,7 +71,7 @@ class ProductTree:
         
         self.root = self._delete(self.root, product_id)
         self._size -= 1
-        self._update_indexes(product, 'remove')
+        self._update_name_index(product, 'remove')
         return True
 
     # ========== Query Operations ==========
@@ -85,19 +83,9 @@ class ProductTree:
         return result
 
     def get_by_name(self, name: str) -> List:
-        """Find products containing name (case-insensitive)"""
+        """Find products by exact name match (case-insensitive)"""
         name = name.lower()
         return self._name_index.get(name, [])
-
-    def get_by_category(self, category: str) -> List:
-        """Find all products in specific category"""
-        return self._category_index.get(category, [])
-
-    def range_search(self, min_id: int, max_id: int) -> List:
-        """Find products with IDs in range [min_id, max_id]"""
-        result = []
-        self._range_search(self.root, min_id, max_id, result)
-        return result
 
     def count(self) -> int:
         """Get total number of products"""
@@ -230,26 +218,11 @@ class ProductTree:
             result.append(node.product)
             self._inorder(node.right, result)
 
-    def _range_search(self, node: Optional[AVLNode], min_id: int, max_id: int, result: List):
-        """Range search using BST property"""
-        if node is None:
-            return
-
-        if min_id < node.key:
-            self._range_search(node.left, min_id, max_id, result)
-
-        if min_id <= node.key <= max_id:
-            result.append(node.product)
-
-        if max_id > node.key:
-            self._range_search(node.right, min_id, max_id, result)
-
-    # ========== Index Management ==========
+    # ========== Name Index Management ==========
     
-    def _update_indexes(self, product, operation: str, old_name=None, old_category=None):
-        """Maintain name and category indexes for fast lookups"""
+    def _update_name_index(self, product, operation: str, old_name=None):
+        """Maintain name index for fast lookups"""
         name = product.full_name().lower()
-        category = getattr(product, 'category', 'general')
         
         if operation == 'add':
             # Add to name index
@@ -257,23 +230,12 @@ class ProductTree:
                 self._name_index[name] = []
             self._name_index[name].append(product)
             
-            # Add to category index
-            if category not in self._category_index:
-                self._category_index[category] = []
-            self._category_index[category].append(product)
-            
         elif operation == 'remove':
             # Remove from name index
             if name in self._name_index:
                 self._name_index[name] = [p for p in self._name_index[name] if p.product_id != product.product_id]
                 if not self._name_index[name]:
                     del self._name_index[name]
-            
-            # Remove from category index
-            if category in self._category_index:
-                self._category_index[category] = [p for p in self._category_index[category] if p.product_id != product.product_id]
-                if not self._category_index[category]:
-                    del self._category_index[category]
                     
         elif operation == 'update':
             # Update name index if name changed
@@ -286,17 +248,6 @@ class ProductTree:
                 if name not in self._name_index:
                     self._name_index[name] = []
                 self._name_index[name].append(product)
-            
-            # Update category index if category changed
-            if old_category and old_category != category:
-                if old_category in self._category_index:
-                    self._category_index[old_category] = [p for p in self._category_index[old_category] if p.product_id != product.product_id]
-                    if not self._category_index[old_category]:
-                        del self._category_index[old_category]
-                
-                if category not in self._category_index:
-                    self._category_index[category] = []
-                self._category_index[category].append(product)
 
     # ========== File Operations ==========
     
@@ -317,7 +268,6 @@ class ProductTree:
             self.root = None
             self._size = 0
             self._name_index.clear()
-            self._category_index.clear()
 
             for item in data:
                 from models.product import Product
@@ -336,8 +286,7 @@ class ProductTree:
         return {
             'total_products': self._size,
             'tree_height': self._height(self.root),
-            'name_index_size': len(self._name_index),
-            'category_index_size': len(self._category_index)
+            'name_index_size': len(self._name_index)
         }
 
     def clear(self):
@@ -345,7 +294,6 @@ class ProductTree:
         self.root = None
         self._size = 0
         self._name_index.clear()
-        self._category_index.clear()
 
     def exists(self, product_id: int) -> bool:
         """Check if product exists without retrieving it"""
