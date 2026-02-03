@@ -134,7 +134,7 @@ class ProductTree:
                          message: str, level: str):
         """Save log entry to activity.log file"""
         try:
-            logs_dir = "ds/project/logs"
+            logs_dir = "logs"
             os.makedirs(logs_dir, exist_ok=True)
             
             log_file = os.path.join(logs_dir, "activity.log")
