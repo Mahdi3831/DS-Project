@@ -84,7 +84,7 @@ class SearchEngine:
                 log_line += f" | Error: {error_msg}"
             
             # Save to activity.log
-            logs_dir = "ds/project/logs"
+            logs_dir = "logs"
             os.makedirs(logs_dir, exist_ok=True)
             
             log_file = os.path.join(logs_dir, "activity.log")
