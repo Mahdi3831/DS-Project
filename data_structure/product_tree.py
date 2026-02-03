@@ -34,48 +34,48 @@ class ProductTree:
                 self.search_engine.invalidate_cache()
                 self._log_operation("CACHE_INVALIDATE", None, 
                                   "Search cache invalidated due to product changes", 
-                                  success=True)
+                                  "info")
             except Exception as e:
                 self._log_operation("CACHE_ERROR", None, 
-                                  f"Failed to invalidate search cache: {e}", 
-                                  success=False)
+                                  f"Failed to invalidate search cache: {str(e)}", 
+                                  "error")
         else:
             self._log_operation("CACHE_WARNING", None, 
                               "Search engine not connected, cache may be stale", 
-                              success=True)
+                              "warning")
     
     # ========== VALIDATION METHODS ==========
     
     def _validate_product_id(self, product_id: int) -> bool:
         if not isinstance(product_id, int):
-            self._validation_errors.append(f"Product ID must be integer, got {type(product_id)}")
+            self._validation_errors.append("Error: Product ID must be an integer")
             return False
         if product_id <= 0:
-            self._validation_errors.append(f"Product ID must be positive, got {product_id}")
+            self._validation_errors.append("Error: Product ID must be positive")
             return False
         return True
     
     def _validate_product(self, product) -> bool:
         if not hasattr(product, 'product_id'):
-            self._validation_errors.append("Product must have product_id attribute")
+            self._validation_errors.append("Error: Product must have product_id attribute")
             return False
         
         required_attrs = ['brand', 'model', 'price', 'ram', 'storage']
         for attr in required_attrs:
             if not hasattr(product, attr):
-                self._validation_errors.append(f"Product missing required attribute: {attr}")
+                self._validation_errors.append(f"Error: Product missing required attribute: {attr}")
                 return False
         
         if not isinstance(product.price, (int, float)) or product.price < 0:
-            self._validation_errors.append(f"Invalid price: {product.price}")
+            self._validation_errors.append(f"Error: Invalid price: {product.price}")
             return False
         
         if not isinstance(product.ram, int) or product.ram <= 0:
-            self._validation_errors.append(f"Invalid RAM: {product.ram}")
+            self._validation_errors.append(f"Error: Invalid RAM: {product.ram}")
             return False
         
         if not isinstance(product.storage, int) or product.storage <= 0:
-            self._validation_errors.append(f"Invalid storage: {product.storage}")
+            self._validation_errors.append(f"Error: Invalid storage: {product.storage}")
             return False
         
         return self._validate_product_id(product.product_id)
@@ -83,76 +83,100 @@ class ProductTree:
     # ========== LOGGING METHODS ==========
     
     def _log_operation(self, operation: str, product_id: Optional[int] = None, 
-                      details: str = "", success: bool = True, **kwargs):
-        if self.logger is None:
-            return
-        
+                      message: str = "", level: str = "info", **kwargs):
+        """Log operation with unified format"""
         try:
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             
-            log_entry = {
-                "timestamp": timestamp,
-                "component": "ProductTree",
-                "operation": operation,
-                "product_id": product_id,
-                "details": details,
-                "success": success,
-                **kwargs
+            # Level prefixes
+            level_prefixes = {
+                "success": "Success",
+                "error": "Error",
+                "warning": "Warning", 
+                "info": "Info"
             }
             
-            self._validation_errors.clear()
-            self._save_log_to_file(log_entry)
+            prefix = level_prefixes.get(level, "Info")
             
-            status = "SUCCESS" if success else "FAILED"
-            print(f"[ProductTree] {timestamp} {operation}: {status} - {details}")
+            log_line = f"[{timestamp}] [PRODUCT_TREE] {prefix}: {operation}"
+            
+            if product_id:
+                log_line += f" | ID: {product_id}"
+            
+            if message:
+                log_line += f" | {message}"
+            
+            # Print to console with colors
+            if level == "success":
+                print(f"\033[92m[PRODUCT_TREE] Success: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            elif level == "error":
+                print(f"\033[91m[PRODUCT_TREE] Error: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            elif level == "warning":
+                print(f"\033[93m[PRODUCT_TREE] Warning: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            else:
+                print(f"\033[94m[PRODUCT_TREE] Info: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            
+            # Save to activity.log
+            self._save_log_to_file(timestamp, operation, product_id, message, level)
             
         except Exception as e:
-            print(f"❌ Logging error: {e}")
+            print(f"\033[91mProductTree logging error: {e}\033[0m")
     
-    def _save_log_to_file(self, log_entry: Dict[str, Any]):
+    def _save_log_to_file(self, timestamp: str, operation: str, product_id: Optional[int], 
+                         message: str, level: str):
         """Save log entry to activity.log file"""
         try:
-            logs_dir = "logs"
+            logs_dir = "ds/project/logs"
             os.makedirs(logs_dir, exist_ok=True)
             
             log_file = os.path.join(logs_dir, "activity.log")
             
-            # Format log entry as readable text
-            timestamp = log_entry.get("timestamp", "")
-            operation = log_entry.get("operation", "")
-            product_id = log_entry.get("product_id", "")
-            details = log_entry.get("details", "")
-            success = log_entry.get("success", False)
+            level_prefixes = {
+                "success": "Success",
+                "error": "Error",
+                "warning": "Warning", 
+                "info": "Info"
+            }
             
-            status = "✅" if success else "❌"
-            log_line = f"[{timestamp}] [{status}] {operation}"
+            prefix = level_prefixes.get(level, "Info")
+            
+            log_line = f"[{timestamp}] [PRODUCT_TREE] {prefix}: {operation}"
             
             if product_id:
-                log_line += f" (ID: {product_id})"
+                log_line += f" | ID: {product_id}"
             
-            if details:
-                log_line += f" - {details}"
+            if message:
+                log_line += f" | {message}"
             
             # Append to activity.log
             with open(log_file, 'a', encoding='utf-8') as f:
                 f.write(log_line + '\n')
                 
         except Exception as e:
-            print(f"❌ Error saving log to file: {e}")
+            print(f"\033[91mError saving log to file: {e}\033[0m")
     
     # ========== CRUD OPERATIONS ==========
     
     def insert(self, product) -> bool:
         try:
             if not self._validate_product(product):
+                error_msg = " | ".join(self._validation_errors)
                 self._log_operation("INSERT", product.product_id, 
-                                  f"Validation failed: {self._validation_errors}", 
-                                  success=False)
+                                  f"Validation failed: {error_msg}", 
+                                  "error")
                 return False
             
             if self._search_by_id(self.root, product.product_id) is not None:
                 self._log_operation("INSERT", product.product_id, 
-                                  "Product ID already exists", success=False)
+                                  "Product ID already exists", "error")
                 return False
             
             self.root = self._insert_node(self.root, product)
@@ -160,7 +184,7 @@ class ProductTree:
             self._update_name_index(product, 'add')
             
             self._log_operation("INSERT", product.product_id, 
-                              f"Added: {product.full_name()}", success=True)
+                              f"Added product: {product.full_name()}", "success")
             
             self._invalidate_search_cache()
             
@@ -168,39 +192,44 @@ class ProductTree:
             
         except Exception as e:
             self._log_operation("INSERT", getattr(product, 'product_id', None), 
-                              f"Exception: {str(e)}", success=False)
+                              f"Exception: {str(e)}", "error")
             return False
     
-    def search(self, product_id: int):
+    def search(self, product_id: int, log_operation: bool = True):
         try:
             if not self._validate_product_id(product_id):
+                error_msg = " | ".join(self._validation_errors)
                 self._log_operation("SEARCH", product_id, 
-                                  f"Invalid product ID: {self._validation_errors}", 
-                                  success=False)
+                                  f"Validation failed: {error_msg}", 
+                                  "error")
                 return None
             
             node = self._search_by_id(self.root, product_id)
             
             if node:
-                self._log_operation("SEARCH", product_id, 
-                                  f"Found: {node.product.full_name()}", success=True)
+                if log_operation:
+                    self._log_operation("SEARCH", product_id, 
+                                      f"Found product: {node.product.full_name()}", "success")
                 return node.product
             else:
-                self._log_operation("SEARCH", product_id, 
-                                  "Product not found", success=False)
+                if log_operation:
+                    self._log_operation("SEARCH", product_id, 
+                                      "Product not found", "warning")
                 return None
                 
         except Exception as e:
-            self._log_operation("SEARCH", product_id, 
-                              f"Exception: {str(e)}", success=False)
+            if log_operation:
+                self._log_operation("SEARCH", product_id, 
+                                  f"Exception: {str(e)}", "error")
             return None
     
     def update(self, product_id: int, **kwargs) -> bool:
         try:
             if not self._validate_product_id(product_id):
+                error_msg = " | ".join(self._validation_errors)
                 self._log_operation("UPDATE", product_id, 
-                                  f"Invalid product ID: {self._validation_errors}", 
-                                  success=False)
+                                  f"Validation failed: {error_msg}", 
+                                  "error")
                 return False
             
             product = self.search(product_id)
@@ -218,8 +247,8 @@ class ProductTree:
             
             if invalid_fields:
                 self._log_operation("UPDATE", product_id, 
-                                  f"Invalid fields: {invalid_fields}", 
-                                  success=False)
+                                  f"Invalid fields: {', '.join(invalid_fields)}", 
+                                  "error")
                 return False
             
             old_name = product.full_name()
@@ -240,9 +269,12 @@ class ProductTree:
                     self.delete(old_id)
                     return self.insert(product)
             
-            self._log_operation("UPDATE", product_id, 
-                              f"Updated: {', '.join(changes) if changes else 'No changes'}",
-                              success=True)
+            if changes:
+                self._log_operation("UPDATE", product_id, 
+                                  f"Updated: {', '.join(changes)}", "success")
+            else:
+                self._log_operation("UPDATE", product_id, 
+                                  "No changes made", "info")
             
             self._invalidate_search_cache()
             
@@ -250,21 +282,22 @@ class ProductTree:
             
         except Exception as e:
             self._log_operation("UPDATE", product_id, 
-                              f"Exception: {str(e)}", success=False)
+                              f"Exception: {str(e)}", "error")
             return False
     
     def delete(self, product_id: int) -> bool:
         try:
             if not self._validate_product_id(product_id):
+                error_msg = " | ".join(self._validation_errors)
                 self._log_operation("DELETE", product_id, 
-                                  f"Invalid product ID: {self._validation_errors}", 
-                                  success=False)
+                                  f"Validation failed: {error_msg}", 
+                                  "error")
                 return False
             
-            product = self.search(product_id)
+            product = self.search(product_id, log_operation=False)
             if product is None:
                 self._log_operation("DELETE", product_id, 
-                                  "Product not found", success=False)
+                                  "Product not found", "error")
                 return False
             
             self.root = self._delete_node(self.root, product_id)
@@ -272,7 +305,7 @@ class ProductTree:
             self._update_name_index(product, 'remove')
             
             self._log_operation("DELETE", product_id, 
-                              f"Deleted: {product.full_name()}", success=True)
+                              f"Deleted product: {product.full_name()}", "success")
             
             self._invalidate_search_cache()
 
@@ -280,12 +313,12 @@ class ProductTree:
             
         except Exception as e:
             self._log_operation("DELETE", product_id, 
-                              f"Exception: {str(e)}", success=False)
+                              f"Exception: {str(e)}", "error")
             return False
     
     # ========== FILE OPERATIONS ==========
     
-    def save(self, filename: str = "storage/products.json") -> bool:
+    def save(self, filename: str = "ds/project/storage/products.json") -> bool:
         try:
             if not filename.endswith('.json'):
                 filename += '.json'
@@ -299,36 +332,36 @@ class ProductTree:
                 try:
                     data.append(product.to_dict())
                 except Exception as e:
-                    print(f"❌ Error serializing product {product.product_id}: {e}")
+                    print(f"\033[91mError serializing product {product.product_id}: {e}\033[0m")
                     continue
             
             with open(filename, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             
             self._log_operation("SAVE", None, 
-                              f"Saved {len(data)} products to {filename}", success=True)
+                              f"Saved {len(data)} products to {filename}", "success")
             return True
             
         except PermissionError:
             self._log_operation("SAVE", None, 
-                              f"Permission denied: {filename}", success=False)
+                              f"Permission denied: {filename}", "error")
             return False
         except Exception as e:
             self._log_operation("SAVE", None, 
-                              f"Error saving to {filename}: {str(e)}", success=False)
+                              f"Error saving to {filename}: {str(e)}", "error")
             return False
     
-    def load(self, filename: str = "storage/products.json") -> bool:
+    def load(self, filename: str = "ds/project/storage/products.json") -> bool:
         try:
             if not os.path.exists(filename):
                 self._log_operation("LOAD", None, 
-                                  f"File not found: {filename}", success=False)
+                                  f"File not found: {filename}", "error")
                 return False
             
             file_size = os.path.getsize(filename)
             if file_size > 10 * 1024 * 1024:
                 self._log_operation("LOAD", None, 
-                                  f"File too large: {file_size} bytes", success=False)
+                                  f"File too large: {file_size} bytes", "error")
                 return False
             
             with open(filename, 'r', encoding='utf-8') as f:
@@ -361,18 +394,24 @@ class ProductTree:
                     error_count += 1
                     continue
             
-            self._log_operation("LOAD", None, 
-                              f"Loaded {loaded_count} products ({error_count} errors)", 
-                              success=True)
+            if loaded_count > 0:
+                self._log_operation("LOAD", None, 
+                                  f"Loaded {loaded_count} products ({error_count} errors)", 
+                                  "success")
+            else:
+                self._log_operation("LOAD", None, 
+                                  f"Failed to load any products ({error_count} errors)", 
+                                  "error")
+            
             return loaded_count > 0
             
         except json.JSONDecodeError as e:
             self._log_operation("LOAD", None, 
-                              f"Invalid JSON: {str(e)}", success=False)
+                              f"Invalid JSON: {str(e)}", "error")
             return False
         except Exception as e:
             self._log_operation("LOAD", None, 
-                              f"Error loading: {str(e)}", success=False)
+                              f"Error loading: {str(e)}", "error")
             return False
     
     # ========== AVL TREE CORE ==========
@@ -544,7 +583,15 @@ class ProductTree:
         return self.root is None
     
     def exists(self, product_id: int) -> bool:
-        return self.search(product_id) is not None
+        try:
+            if not isinstance(product_id, int) or product_id <= 0:
+                return False
+        
+            node = self._search_by_id(self.root, product_id)
+            return node is not None
+        except Exception:
+            return False
+
     
     def clear(self):
         old_size = self._size
@@ -552,7 +599,7 @@ class ProductTree:
         self._size = 0
         self._name_index.clear()
         self._log_operation("CLEAR", None, 
-                          f"Cleared {old_size} products", success=True)
+                          f"Cleared {old_size} products", "success")
     
     def get_stats(self) -> Dict[str, Any]:
         return {
