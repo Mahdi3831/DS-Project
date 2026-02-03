@@ -318,7 +318,7 @@ class ProductTree:
     
     # ========== FILE OPERATIONS ==========
     
-    def save(self, filename: str = "ds/project/storage/products.json") -> bool:
+    def save(self, filename: str = "storage/products.json") -> bool:
         try:
             if not filename.endswith('.json'):
                 filename += '.json'
@@ -351,7 +351,7 @@ class ProductTree:
                               f"Error saving to {filename}: {str(e)}", "error")
             return False
     
-    def load(self, filename: str = "ds/project/storage/products.json") -> bool:
+    def load(self, filename: str = "storage/products.json") -> bool:
         try:
             if not os.path.exists(filename):
                 self._log_operation("LOAD", None, 
