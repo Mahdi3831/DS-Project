@@ -1,0 +1,30 @@
+[2026-02-04 02:16:28] [PRODUCT_TREE] Error: LOAD | Failed to load any products (0 errors)
+[2026-02-04 02:17:03] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: sas sas
+[2026-02-04 02:17:03] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 02:17:03] ADD_PRODUCT: ID:1 sas sas
+[2026-02-04 02:17:12] [PRODUCT_TREE] Success: SAVE | Saved 1 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 02:17:12] SYSTEM_EXIT: Exit with save
+[2026-02-04 02:17:37] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: sas sas
+[2026-02-04 02:17:37] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 02:17:37] [PRODUCT_TREE] Success: LOAD | Loaded 1 products (0 errors)
+[2026-02-04 02:17:49] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: sas sas
+[2026-02-04 02:17:49] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 02:17:49] [PRODUCT_TREE] Success: LOAD | Loaded 1 products (0 errors)
+[2026-02-04 02:17:55] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: sas sas
+[2026-02-04 02:18:06] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: sas sas
+[2026-02-04 02:18:06] [PRODUCT_TREE] Success: UPDATE | ID: 1 | Updated: weight: 12.0 → 35.0
+[2026-02-04 02:18:06] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 02:18:06] EDIT_PRODUCT: ID:1 weight=35.0
+[2026-02-04 02:18:24] [PRODUCT_TREE] Warning: SEARCH | ID: 12 | Product not found
+[2026-02-04 02:18:24] DELETE_PRODUCT: ID:12 not found
+[2026-02-04 02:18:31] [PRODUCT_TREE] Success: SAVE | Saved 1 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 02:18:31] SYSTEM_EXIT: Exit with save
+[2026-02-04 02:18:39] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: sas sas
+[2026-02-04 02:18:39] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 02:18:39] [PRODUCT_TREE] Success: LOAD | Loaded 1 products (0 errors)
+[2026-02-04 02:18:47] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: sas sas
+[2026-02-04 02:18:50] [PRODUCT_TREE] Success: DELETE | ID: 1 | Deleted product: sas sas
+[2026-02-04 02:18:50] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 02:18:50] DELETE_PRODUCT: ID:1 sas sas
+[2026-02-04 02:18:55] [PRODUCT_TREE] Success: SAVE | Saved 0 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 02:18:55] SYSTEM_EXIT: Exit with save
