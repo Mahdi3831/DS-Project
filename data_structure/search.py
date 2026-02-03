@@ -30,16 +30,15 @@ class SearchEngine:
             self._cache_valid = True
             
             self._log_search_operation("CACHE", 
-                                     f"Created cache: {len(all_products)} products", 
-                                     len(all_products), 0, True)
+                                     f"Created cache for {len(all_products)} products", 
+                                     len(all_products), 0, "success")
             
             return self._price_cache
             
         except Exception as e:
             self._log_search_operation("ERROR", 
-                                     "Cache creation failed",
-                                     0, 0, False, 
-                                     f"Error: {e}")
+                                     f"Cache creation failed: {str(e)}",
+                                     0, 0, "error")
             return None
     
     def invalidate_cache(self):
@@ -49,68 +48,98 @@ class SearchEngine:
         self._cache_timestamp = None
         self._log_search_operation("CACHE", 
                                  "Cache invalidated", 
-                                 -1, 0, True)
+                                 -1, 0, "info")
     
     # ========== LOGGING METHODS ==========
     
-    def _log_search_operation(self, operation: str, query: str = "", 
+    def _log_search_operation(self, operation: str, message: str = "", 
                             results_count: int = 0, search_time: float = 0.0,
-                            success: bool = True, error_msg: str = ""):
-        """Log search operation to activity.log"""
+                            level: str = "info", error_msg: str = ""):
+        """Log search operation with unified format"""
         try:
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            status = "✅" if success else "❌"
             
-            log_line = f"[{timestamp}] [{status}] SEARCH_{operation}"
-            if query:
-                log_line += f" - {query}"
+            # Level prefixes
+            level_prefixes = {
+                "success": "Success",
+                "error": "Error",
+                "warning": "Warning", 
+                "info": "Info"
+            }
+            
+            prefix = level_prefixes.get(level, "Info")
+            
+            log_line = f"[{timestamp}] [SEARCH] {prefix}: {operation}"
+            
+            if message:
+                log_line += f" - {message}"
+            
             if results_count >= 0:
-                log_line += f" - Found: {results_count}"
-            if search_time > 0:
-                log_line += f" - Time: {search_time:.1f}ms"
-            if error_msg:
-                log_line += f" - Error: {error_msg}"
+                log_line += f" | Results: {results_count}"
             
-            logs_dir = "logs"
+            if search_time > 0:
+                log_line += f" | Time: {search_time:.2f}ms"
+            
+            if error_msg:
+                log_line += f" | Error: {error_msg}"
+            
+            # Save to activity.log
+            logs_dir = "ds/project/logs"
             os.makedirs(logs_dir, exist_ok=True)
             
             log_file = os.path.join(logs_dir, "activity.log")
             with open(log_file, 'a', encoding='utf-8') as f:
                 f.write(log_line + '\n')
             
-            print(log_line)
+            # Print to console with colors for terminal
+            if level == "success":
+                print(f"\033[92m[SEARCH] Success: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            elif level == "error":
+                print(f"\033[91m[SEARCH] Error: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            elif level == "warning":
+                print(f"\033[93m[SEARCH] Warning: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
+            else:
+                print(f"\033[94m[SEARCH] Info: {operation}\033[0m")
+                if message:
+                    print(f" {message}")
             
         except Exception as e:
-            print(f"❌ Search logging error: {e}")
+            print(f"\033[91mSearch logging error: {e}\033[0m")
     
     # ========== VALIDATION METHODS ==========
     
     def _validate_string_input(self, input_str: str, field_name: str) -> bool:
         if not isinstance(input_str, str):
-            self._log_search_operation("VALIDATION_ERROR", 
+            self._log_search_operation("VALIDATION", 
                                      f"{field_name} must be a string", 
-                                     0, 0, False)
+                                     0, 0, "error")
             return False
         
         if len(input_str.strip()) == 0:
-            self._log_search_operation("VALIDATION_ERROR", 
+            self._log_search_operation("VALIDATION", 
                                      f"{field_name} cannot be empty", 
-                                     0, 0, False)
+                                     0, 0, "error")
             return False
         
         return True
     
     def _validate_price_inputs(self, min_price: int, max_price: int) -> bool:
         if not isinstance(min_price, (int, float)) or not isinstance(max_price, (int, float)):
-            self._log_search_operation("VALIDATION_ERROR", 
+            self._log_search_operation("VALIDATION", 
                                      "Price values must be numbers", 
-                                     0, 0, False)
+                                     0, 0, "error")
             return False
         
         if min_price < 0 or max_price < 0:
-            self._log_search_operation("VALIDATION_ERROR", 
+            self._log_search_operation("VALIDATION", 
                                      "Price cannot be negative", 
-                                     0, 0, False)
+                                     0, 0, "error")
             return False
         
         return True
@@ -173,9 +202,9 @@ class SearchEngine:
             
             if not all_products:
                 search_time = (time.time() - start_time) * 1000
-                self._log_search_operation("BRAND", 
-                                         f"Brand: {brand}", 
-                                         0, search_time, True)
+                self._log_search_operation("BRAND_SEARCH", 
+                                         f"No products in system", 
+                                         0, search_time, "warning")
                 return []
             
             results = []
@@ -185,17 +214,22 @@ class SearchEngine:
             
             search_time = (time.time() - start_time) * 1000
             
-            self._log_search_operation("BRAND", 
-                                     f"Brand: {brand}", 
-                                     len(results), search_time, True)
+            if results:
+                self._log_search_operation("BRAND_SEARCH", 
+                                         f"Found products for brand: {brand}", 
+                                         len(results), search_time, "success")
+            else:
+                self._log_search_operation("BRAND_SEARCH", 
+                                         f"No products found for brand: {brand}", 
+                                         len(results), search_time, "warning")
             
             return results
             
         except Exception as e:
             self._log_search_operation("ERROR", 
-                                     f"Brand search failed: {brand}",
-                                     0, 0, False, 
-                                     f"Error: {e}")
+                                     f"Brand search failed for: {brand}",
+                                     0, 0, "error", 
+                                     f"Exception: {str(e)}")
             return []
     
     def search_by_model(self, model: str) -> List:
@@ -209,9 +243,9 @@ class SearchEngine:
             
             if not all_products:
                 search_time = (time.time() - start_time) * 1000
-                self._log_search_operation("MODEL", 
-                                         f"Model: {model}", 
-                                         0, search_time, True)
+                self._log_search_operation("MODEL_SEARCH", 
+                                         f"No products in system", 
+                                         0, search_time, "warning")
                 return []
             
             results = []
@@ -221,17 +255,22 @@ class SearchEngine:
             
             search_time = (time.time() - start_time) * 1000
             
-            self._log_search_operation("MODEL", 
-                                     f"Model: {model}", 
-                                     len(results), search_time, True)
+            if results:
+                self._log_search_operation("MODEL_SEARCH", 
+                                         f"Found products containing model: {model}", 
+                                         len(results), search_time, "success")
+            else:
+                self._log_search_operation("MODEL_SEARCH", 
+                                         f"No products found containing model: {model}", 
+                                         len(results), search_time, "warning")
             
             return results
             
         except Exception as e:
             self._log_search_operation("ERROR", 
-                                     f"Model search failed: {model}",
-                                     0, 0, False, 
-                                     f"Error: {e}")
+                                     f"Model search failed for: {model}",
+                                     0, 0, "error", 
+                                     f"Exception: {str(e)}")
             return []
     
     def search_by_price_range(self, min_price: int, max_price: int) -> List:
@@ -241,15 +280,16 @@ class SearchEngine:
                 return []
             
             if min_price > max_price:
-                self._log_search_operation("WARNING", 
+                self._log_search_operation("PRICE_SEARCH", 
                                          f"Fixed price range: {min_price} > {max_price}", 
-                                         0, 0, True)
+                                         0, 0, "warning")
                 min_price, max_price = max_price, min_price
             
             start_time = time.time()
             total_products = self.product_tree.count()
             
             if total_products < 20:
+                # Linear search for small datasets
                 all_products = self.product_tree.get_all()
                 results = []
                 
@@ -258,12 +298,19 @@ class SearchEngine:
                         results.append(product)
                 
                 search_time = (time.time() - start_time) * 1000
-                self._log_search_operation("PRICE_RANGE", 
-                                         f"Price: {min_price:,} - {max_price:,} (Linear)", 
-                                         len(results), search_time, True)
+                
+                if results:
+                    self._log_search_operation("PRICE_SEARCH", 
+                                             f"Found products in price range {min_price:,} - {max_price:,} (Linear)", 
+                                             len(results), search_time, "success")
+                else:
+                    self._log_search_operation("PRICE_SEARCH", 
+                                             f"No products in price range {min_price:,} - {max_price:,}", 
+                                             len(results), search_time, "warning")
                 
                 return results
             else:
+                # Binary search for larger datasets
                 sorted_products = self._get_cached_sorted_products()
                 
                 if not sorted_products:
@@ -275,9 +322,15 @@ class SearchEngine:
                             results.append(product)
                     
                     search_time = (time.time() - start_time) * 1000
-                    self._log_search_operation("PRICE_RANGE", 
-                                             f"Price: {min_price:,} - {max_price:,} (Linear - fallback)", 
-                                             len(results), search_time, True)
+                    
+                    if results:
+                        self._log_search_operation("PRICE_SEARCH", 
+                                                 f"Found products in price range {min_price:,} - {max_price:,} (Linear - fallback)", 
+                                                 len(results), search_time, "success")
+                    else:
+                        self._log_search_operation("PRICE_SEARCH", 
+                                                 f"No products in price range {min_price:,} - {max_price:,}", 
+                                                 len(results), search_time, "warning")
                     
                     return results
                 
@@ -285,9 +338,9 @@ class SearchEngine:
                 
                 if start_idx == -1:
                     search_time = (time.time() - start_time) * 1000
-                    self._log_search_operation("PRICE_RANGE", 
-                                             f"Price: {min_price:,} - {max_price:,} (Binary)", 
-                                             0, search_time, True)
+                    self._log_search_operation("PRICE_SEARCH", 
+                                             f"No products in price range {min_price:,} - {max_price:,} (Binary)", 
+                                             0, search_time, "warning")
                     return []
                 
                 results = []
@@ -298,17 +351,23 @@ class SearchEngine:
                         break
                 
                 search_time = (time.time() - start_time) * 1000
-                self._log_search_operation("PRICE_RANGE", 
-                                         f"Price: {min_price:,} - {max_price:,} (Binary)", 
-                                         len(results), search_time, True)
+                
+                if results:
+                    self._log_search_operation("PRICE_SEARCH", 
+                                             f"Found products in price range {min_price:,} - {max_price:,} (Binary)", 
+                                             len(results), search_time, "success")
+                else:
+                    self._log_search_operation("PRICE_SEARCH", 
+                                             f"No products in price range {min_price:,} - {max_price:,}", 
+                                             len(results), search_time, "warning")
                 
                 return results
             
         except Exception as e:
             self._log_search_operation("ERROR", 
-                                     f"Price search failed: {min_price}-{max_price}",
-                                     0, 0, False, 
-                                     f"Error: {e}")
+                                     f"Price search failed for range: {min_price}-{max_price}",
+                                     0, 0, "error", 
+                                     f"Exception: {str(e)}")
             return []
     
     # ========== SEARCH ALGORITHMS ==========
@@ -371,10 +430,11 @@ class SearchEngine:
     def display_search_results(self, results: List, title: str = "Search Results"):
         """Display search results in a readable format"""
         if not results:
-            print(f"\n📭 {title}: No products found")
+            print(f"\nInfo: No products found for '{title}'")
             return
         
-        print(f"\n📋 {title} ({len(results)} products):")
+        print(f"\nSuccess: Found {len(results)} products")
+        print(f"Search Criteria: {title}")
         print("-" * 60)
         
         for i, product in enumerate(results, 1):
@@ -394,4 +454,4 @@ class SearchEngine:
     def clear_search_cache(self):
         """Clear all search caches"""
         self.invalidate_cache()
-        print("🧹 Search cache cleared")
+        print("Info: Search cache cleared")
