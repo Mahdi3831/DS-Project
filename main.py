@@ -4,6 +4,9 @@ import time
 from datetime import datetime
 from typing import List, Optional, Dict, Any
 
+from system.recommender import Recommender
+
+
 # Set base project path
 BASE_PATH = os.path.join(os.getcwd())
 STORAGE_PATH = os.path.join(BASE_PATH, "storage")
@@ -188,6 +191,7 @@ class StoreXSystem:
     def __init__(self):
         self.ui = TerminalUI()
         self.session_logs = []
+
         
         print(Colors.info("Initializing StoreX System..."))
         time.sleep(1)
@@ -217,6 +221,17 @@ class StoreXSystem:
             self._init_mock_components()
         
         time.sleep(1)
+
+        # ---- recommender ----
+        try:
+            if hasattr(self, "product_tree"):
+                from system.recommender import Recommender
+                self.recommender = Recommender(self.product_tree)
+            else:
+                self.recommender = None
+        except Exception:
+            self.recommender = None
+
     
     def log(self, action: str, details: str = "", success: bool = True):
         """Log system activity"""
@@ -705,6 +720,22 @@ class StoreXSystem:
         
         self.display_search_results(results, f"Brand: {brand}")
         self.log("SEARCH_BRAND", f"'{brand}' - {len(results)} results")
+
+        # ---- suggestions ----
+        try:
+            if hasattr(self, "recommender") and self.recommender:
+                suggestions = self.recommender.suggest(results, k=2)
+                if suggestions:
+                    print("\n" + "=" * 60)
+                    print(" Suggested Products:")
+                    print("=" * 60)
+                    for i, p in enumerate(suggestions, 1):
+                        name = p.full_name() if hasattr(p, "full_name") else str(p)
+                        price = getattr(p, "price", 0)
+                        print(f"{i:2}. {name:30} | {price:12,}")
+        except Exception:
+            pass
+
         
         input("\nPress Enter to continue...")
     
@@ -722,7 +753,22 @@ class StoreXSystem:
         
         self.display_search_results(results, f"Model: {model}")
         self.log("SEARCH_MODEL", f"'{model}' - {len(results)} results")
-        
+
+        # ---- suggestions ----
+        try:
+            if hasattr(self, "recommender") and self.recommender:
+                suggestions = self.recommender.suggest(results, k=2)
+                if suggestions:
+                    print("\n" + "=" * 60)
+                    print(" Suggested Products:")
+                    print("=" * 60)
+                    for i, p in enumerate(suggestions, 1):
+                        name = p.full_name() if hasattr(p, "full_name") else str(p)
+                        price = getattr(p, "price", 0)
+                        print(f"{i:2}. {name:30} | {price:12,}")
+        except Exception:
+            pass
+
         input("\nPress Enter to continue...")
     
     def search_by_price_range(self):
@@ -755,6 +801,21 @@ class StoreXSystem:
         except ValueError:
             self.ui.show_message("error", "Price must be a number")
             self.log("SEARCH_PRICE", "Invalid price format", False)
+
+        # ---- suggestions ----
+        try:
+            if hasattr(self, "recommender") and self.recommender:
+                suggestions = self.recommender.suggest(results, k=2)
+                if suggestions:
+                    print("\n" + "=" * 60)
+                    print(" Suggested Products:")
+                    print("=" * 60)
+                    for i, p in enumerate(suggestions, 1):
+                        name = p.full_name() if hasattr(p, "full_name") else str(p)
+                        price = getattr(p, "price", 0)
+                        print(f"{i:2}. {name:30} | {price:12,}")
+        except Exception:
+            pass
         
         input("\nPress Enter to continue...")
     
