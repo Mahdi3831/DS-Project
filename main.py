@@ -3,8 +3,8 @@ import sys
 import time
 from datetime import datetime
 from typing import List, Optional, Dict, Any
-
 from system.recommender import Recommender
+from data_structure.sort import SortEngine
 
 
 # Set base project path
@@ -192,7 +192,6 @@ class StoreXSystem:
         self.ui = TerminalUI()
         self.session_logs = []
 
-        
         print(Colors.info("Initializing StoreX System..."))
         time.sleep(1)
         
@@ -203,6 +202,7 @@ class StoreXSystem:
             
             self.product_tree = ProductTree()
             self.search_engine = SearchEngine(self.product_tree)
+            self.sort_engine = SortEngine()
             
             # Load data if available
             data_file = os.path.join(STORAGE_PATH, "products.json")
@@ -259,8 +259,9 @@ class StoreXSystem:
             
             choice = self.ui.menu("Main Menu", [
                 "Product Management",
-                "Search Products",
                 "View All Products",
+                "Search Products",
+                "Sort Products",
                 "System Logs & Statistics",
                 "Save & Exit"
             ])
@@ -268,12 +269,14 @@ class StoreXSystem:
             if choice == 1:
                 self.product_management()
             elif choice == 2:
-                self.search_menu()
-            elif choice == 3:
                 self.view_all_products()
+            elif choice == 3:
+                self.search_menu()
             elif choice == 4:
+                self.sort_products_menu()
+            elif choice == 5:
                 self.view_logs()
-            elif choice == 5 or choice == -1:
+            elif choice == 6 or choice == -1:
                 self.exit_system()
     
     def product_management(self):
@@ -835,6 +838,140 @@ class StoreXSystem:
         if len(results) > 10:
             self.ui.show_message("info", f"... and {len(results) - 10} more products")
     
+    def sort_products_menu(self):
+        """Sort products menu"""
+        while True:
+            self.ui.header("Sort Products")
+            
+            choice = self.ui.menu("Sort Options", [
+                "Sort by Price",
+                "Sort by RAM",
+                "Sort by Storage",
+                "Back to Main Menu"
+            ])
+            
+            if choice == 1:
+                self.sort_by_price()
+            elif choice == 2:
+                self.sort_by_ram()
+            elif choice == 3:
+                self.sort_by_storage()
+            elif choice == 4 or choice == -1:
+                break
+    
+    def sort_by_price(self):
+        """Sort products by price"""
+        self.ui.header("Sort by Price")
+        
+        try:
+            ascending = self.ui.confirm("Sort in ascending order?")
+            
+            self.ui.show_loading("Sorting products by price")
+            products = self.product_tree.get_all()
+            
+            if not products:
+                self.ui.show_message("info", "No products to sort")
+                input("\nPress Enter to continue...")
+                return
+            
+            sorted_products = self.sort_engine.sort_by_price(products, ascending)
+            
+            direction = "ascending" if ascending else "descending"
+            self.ui.show_message("success", f"Sorted {len(sorted_products)} products by price ({direction})")
+            
+            # Display results
+            self.display_sort_results(sorted_products, "price", ascending)
+            self.log("SORT_BY_PRICE", f"{direction} - {len(sorted_products)} products")
+                
+        except Exception as e:
+            self.ui.show_message("error", f"Sorting error: {e}")
+            self.log("SORT_BY_PRICE", f"Error: {e}", False)
+        
+        input("\nPress Enter to continue...")
+    
+    def sort_by_ram(self):
+        """Sort products by RAM"""
+        self.ui.header("Sort by RAM")
+        
+        try:
+            ascending = self.ui.confirm("Sort in ascending order?")
+            
+            self.ui.show_loading("Sorting products by RAM")
+            products = self.product_tree.get_all()
+            
+            if not products:
+                self.ui.show_message("info", "No products to sort")
+                input("\nPress Enter to continue...")
+                return
+            
+            sorted_products = self.sort_engine.sort_by_ram(products, ascending)
+            
+            direction = "ascending" if ascending else "descending"
+            self.ui.show_message("success", f"Sorted {len(sorted_products)} products by RAM ({direction})")
+            
+            # Display results
+            self.display_sort_results(sorted_products, "ram", ascending)
+            self.log("SORT_BY_RAM", f"{direction} - {len(sorted_products)} products")
+                
+        except Exception as e:
+            self.ui.show_message("error", f"Sorting error: {e}")
+            self.log("SORT_BY_RAM", f"Error: {e}", False)
+        
+        input("\nPress Enter to continue...")
+    
+    def sort_by_storage(self):
+        """Sort products by storage"""
+        self.ui.header("Sort by Storage")
+        
+        try:
+            ascending = self.ui.confirm("Sort in ascending order?")
+            
+            self.ui.show_loading("Sorting products by storage")
+            products = self.product_tree.get_all()
+            
+            if not products:
+                self.ui.show_message("info", "No products to sort")
+                input("\nPress Enter to continue...")
+                return
+            
+            sorted_products = self.sort_engine.sort_by_storage(products, ascending)
+            
+            direction = "ascending" if ascending else "descending"
+            self.ui.show_message("success", f"Sorted {len(sorted_products)} products by storage ({direction})")
+            
+            # Display results
+            self.display_sort_results(sorted_products, "storage", ascending)
+            self.log("SORT_BY_STORAGE", f"{direction} - {len(sorted_products)} products")
+                
+        except Exception as e:
+            self.ui.show_message("error", f"Sorting error: {e}")
+            self.log("SORT_BY_STORAGE", f"Error: {e}", False)
+        
+        input("\nPress Enter to continue...")
+    
+    def display_sort_results(self, products: List, criteria: str, ascending: bool):
+        """Display sort results"""
+        if not products:
+            self.ui.show_message("info", "No products to display")
+            return
+        
+        direction = "ascending" if ascending else "descending"
+        print(f"\nSorted by {criteria} ({direction}):")
+        print("-" * 60)
+        
+        for i, product in enumerate(products[:20], 1):
+            if criteria == "price":
+                value = f"{product.price:,} Toman"
+            elif criteria == "ram":
+                value = f"{product.ram}GB"
+            elif criteria == "storage":
+                value = f"{product.storage}GB"
+            
+            print(f"{i:2}. {product.full_name():30} | {criteria}: {value:15}")
+        
+        if len(products) > 20:
+            self.ui.show_message("info", f"... and {len(products) - 20} more products")
+    
     def view_all_products(self):
         """View all products in system"""
         self.ui.header("All Products")
@@ -1004,7 +1141,8 @@ class StoreXSystem:
         
         self.product_tree = MockProductTree()
         self.search_engine = MockSearchEngine(self.product_tree)
-        
+        self.sort_engine = SortEngine()
+             
         # Add sample data
         sample_data = [
             {"product_id": 1, "brand": "Samsung", "model": "Galaxy S23", 
@@ -1024,7 +1162,7 @@ class StoreXSystem:
         for data in sample_data:
             product = MockProduct(**data)
             self.product_tree.insert(product)
-
+    
 
 # Main entry point
 if __name__ == "__main__":
