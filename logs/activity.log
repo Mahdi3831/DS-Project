@@ -28,3 +28,119 @@
 [2026-02-04 02:18:50] DELETE_PRODUCT: ID:1 sas sas
 [2026-02-04 02:18:55] [PRODUCT_TREE] Success: SAVE | Saved 0 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
 [2026-02-04 02:18:55] SYSTEM_EXIT: Exit with save
+[2026-02-04 02:58:00] [PRODUCT_TREE] Error: LOAD | Failed to load any products (0 errors)
+[2026-02-04 02:58:29] [PRODUCT_TREE] Warning: SEARCH | ID: 2 | Product not found
+[2026-02-04 02:58:29] SEARCH_BY_ID: ID:2 not found
+[2026-02-04 02:58:37] [SEARCH] Warning: BRAND_SEARCH - No products in system | Results: 0
+[2026-02-04 02:58:37] SEARCH_BRAND: 'sas' - 0 results
+[2026-02-04 02:58:43] VIEW_ALL: No products
+[2026-02-04 02:58:52] SYSTEM_EXIT: Exit without save
+[2026-02-04 03:37:56] [PRODUCT_TREE] Error: LOAD | Failed to load any products (0 errors)
+[2026-02-04 03:38:02] VIEW_ALL: No products
+[2026-02-04 03:38:14] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 03:38:14] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 03:38:14] ADD_PRODUCT: ID:1 as as
+[2026-02-04 03:40:30] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 03:40:30] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 03:40:30] ADD_PRODUCT: ID:2 apple apple
+[2026-02-04 03:40:37] [PRODUCT_TREE] Success: SAVE | Saved 2 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 03:40:37] SYSTEM_EXIT: Exit with save
+[2026-02-04 03:42:43] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 03:42:43] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 03:42:43] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 03:42:43] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 03:42:43] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 03:42:47] VIEW_ALL: 2 products displayed
+[2026-02-04 03:43:02] [SEARCH] Success: BRAND_SEARCH - Found products for brand: Apple | Results: 1
+[2026-02-04 03:43:02] SEARCH_BRAND: 'Apple' - 1 results
+[2026-02-04 03:43:14] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: as as
+[2026-02-04 03:43:14] SEARCH_BY_ID: ID:1 found
+[2026-02-04 03:43:22] SYSTEM_EXIT: Exit without save
+[2026-02-04 19:27:48] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 19:27:48] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 19:27:48] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 19:27:48] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 19:27:48] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 19:27:53] VIEW_ALL: 2 products displayed
+[2026-02-04 19:28:04] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: as as
+[2026-02-04 19:28:04] SEARCH_BY_ID: ID:1 found
+[2026-02-04 19:28:13] VIEW_ALL: 2 products displayed
+[2026-02-04 19:28:26] [SEARCH] Success: MODEL_SEARCH - Found products containing model: Apple | Results: 1
+[2026-02-04 19:28:26] SEARCH_MODEL: 'Apple' - 1 results
+[2026-02-04 19:28:49] [SEARCH] Success: PRICE_SEARCH - Found products in price range 12 - 12 (Linear) | Results: 1
+[2026-02-04 19:28:49] SEARCH_PRICE: 12-12 - 1 results
+[2026-02-04 19:28:59] [PRODUCT_TREE] Success: SAVE | Saved 2 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 19:28:59] SYSTEM_EXIT: Exit with save
+[2026-02-04 19:31:40] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 19:31:40] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 19:31:40] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 19:31:40] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 19:31:40] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 19:38:09] [SEARCH] Success: BRAND_SEARCH - Found products for brand: Apple | Results: 1 | Time: 2.55ms
+[2026-02-04 19:38:09] SEARCH_BRAND: 'Apple' - 1 results
+[2026-02-04 19:38:23] [SEARCH] Warning: MODEL_SEARCH - No products found containing model: 2 | Results: 0
+[2026-02-04 19:38:23] SEARCH_MODEL: '2' - 0 results
+[2026-02-04 19:38:30] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: as as
+[2026-02-04 19:38:30] SEARCH_BY_ID: ID:1 found
+[2026-02-04 19:41:28] VIEW_ALL: 2 products displayed
+[2026-02-04 19:44:51] VIEW_ALL: 2 products displayed
+[2026-02-04 19:48:26] VIEW_ALL: 2 products displayed
+[2026-02-04 19:48:54] VIEW_ALL: 2 products displayed
+[2026-02-04 20:02:52] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 20:02:52] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:02:52] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 20:02:52] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:02:52] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 20:02:56] VIEW_ALL: 2 products displayed
+[2026-02-04 20:03:03] [SEARCH] Success: BRAND_SEARCH - Found products for brand: Apple | Results: 1 | Time: 0.83ms
+[2026-02-04 20:03:03] SEARCH_BRAND: 'Apple' - 1 results
+[2026-02-04 20:04:24] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 20:04:24] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:04:24] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 20:04:24] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:04:24] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 20:04:32] [SEARCH] Success: BRAND_SEARCH - Found products for brand: Apple | Results: 1
+[2026-02-04 20:04:32] SEARCH_BRAND: 'Apple' - 1 results
+[2026-02-04 20:18:15] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 20:18:15] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:18:15] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 20:18:15] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:18:15] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 20:18:53] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 20:18:53] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:18:53] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 20:18:53] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:18:53] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 20:19:03] [SEARCH] Success: BRAND_SEARCH - Found products for brand: Apple | Results: 1
+[2026-02-04 20:19:03] SEARCH_BRAND: 'Apple' - 1 results
+[2026-02-04 20:20:43] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: as as
+[2026-02-04 20:20:43] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:20:43] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: apple apple
+[2026-02-04 20:20:43] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:20:43] [PRODUCT_TREE] Success: LOAD | Loaded 2 products (0 errors)
+[2026-02-04 20:20:56] [SEARCH] Warning: BRAND_SEARCH - No products found for brand: Appple | Results: 0
+[2026-02-04 20:20:56] SEARCH_BRAND: 'Appple' - 0 results
+[2026-02-04 20:22:29] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: as as
+[2026-02-04 20:22:32] [PRODUCT_TREE] Success: DELETE | ID: 1 | Deleted product: as as
+[2026-02-04 20:22:32] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:22:32] DELETE_PRODUCT: ID:1 as as
+[2026-02-04 20:22:35] [PRODUCT_TREE] Success: SEARCH | ID: 2 | Found product: apple apple
+[2026-02-04 20:22:38] [PRODUCT_TREE] Success: DELETE | ID: 2 | Deleted product: apple apple
+[2026-02-04 20:22:38] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:22:38] DELETE_PRODUCT: ID:2 apple apple
+[2026-02-04 20:22:46] [PRODUCT_TREE] Success: SAVE | Saved 0 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 20:22:46] SYSTEM_EXIT: Exit with save
+[2026-02-04 20:22:51] [PRODUCT_TREE] Error: LOAD | Failed to load any products (0 errors)
+[2026-02-04 20:22:58] [SEARCH] Warning: BRAND_SEARCH - No products in system | Results: 0
+[2026-02-04 20:22:58] SEARCH_BRAND: 'Apple' - 0 results
+[2026-02-04 20:23:10] [SEARCH] Warning: MODEL_SEARCH - No products in system | Results: 0
+[2026-02-04 20:23:10] SEARCH_MODEL: 'Apple' - 0 results
+[2026-02-04 20:24:20] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: Apple test
+[2026-02-04 20:24:20] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-04 20:24:20] ADD_PRODUCT: ID:1 Apple test
+[2026-02-04 20:24:28] [PRODUCT_TREE] Success: SEARCH | ID: 1 | Found product: Apple test
+[2026-02-04 20:24:28] SEARCH_BY_ID: ID:1 found
+[2026-02-04 20:24:35] [SEARCH] Success: BRAND_SEARCH - Found products for brand: Apple | Results: 1
+[2026-02-04 20:24:35] SEARCH_BRAND: 'Apple' - 1 results
+[2026-02-04 20:28:37] [PRODUCT_TREE] Success: SAVE | Saved 1 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
+[2026-02-04 20:28:37] SYSTEM_EXIT: Exit with save

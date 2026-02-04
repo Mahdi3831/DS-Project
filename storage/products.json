@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "product_id": 1,
+    "brand": "Apple",
+    "model": "test",
+    "color": "dd",
+    "weight": 1.0,
+    "processor": "1",
+    "camera": "1",
+    "ram": 1,
+    "storage": 1,
+    "battery": 1,
+    "price": 1,
+    "rating": 0.0,
+    "sold_count": 0
+  }
+]
