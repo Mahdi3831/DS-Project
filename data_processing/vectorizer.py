@@ -4,7 +4,7 @@ import math
 
 
 class Vectorizor:
-    PRICE_WEIGHT = 1.5
+    PRICE_WEIGHT = 4
     RAM_WEIGHT = 1.0
     STORAGE_WEIGHT = 1.0
     BATTERY_WEIGHT = 1.0
