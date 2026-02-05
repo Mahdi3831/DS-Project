@@ -144,3 +144,32 @@
 [2026-02-04 20:24:35] SEARCH_BRAND: 'Apple' - 1 results
 [2026-02-04 20:28:37] [PRODUCT_TREE] Success: SAVE | Saved 1 products to C:\Users\Mahdi\Desktop\DS-project\storage\products.json
 [2026-02-04 20:28:37] SYSTEM_EXIT: Exit with save
+[2026-02-05 04:52:40] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: Apple test
+[2026-02-05 04:52:40] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:52:40] [PRODUCT_TREE] Success: LOAD | Loaded 1 products (0 errors)
+[2026-02-05 04:52:47] [SORT] Info: MERGE_SORT | Criteria: price | Items: 1 | Direction: descending | Error: List already sorted
+[2026-02-05 04:52:47] SORT_BY_PRICE: descending - 1 products
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 1 | Added product: Apple iphone 16
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 2 | Added product: Apple iphone 17
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 3 | Added product: Apple iphone 17 pro
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 4 | Added product: Samsung Galaxy A56
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 5 | Added product: Samsung Galaxy A55
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 6 | Added product: Samsung S25 Ultra
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 7 | Added product: Samsung Galaxy S24 Ultra
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 8 | Added product: Google Pixel 8
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 9 | Added product: Google Pixel 8 pro
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 10 | Added product: Google Pixel 9
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: INSERT | ID: 11 | Added product: Google Pixel 9 pro
+[2026-02-05 04:54:44] [PRODUCT_TREE] Warning: CACHE_WARNING | Search engine not connected, cache may be stale
+[2026-02-05 04:54:44] [PRODUCT_TREE] Success: LOAD | Loaded 11 products (0 errors)
+[2026-02-05 04:54:55] VIEW_ALL: 11 products displayed
