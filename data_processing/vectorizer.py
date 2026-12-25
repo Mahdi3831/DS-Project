@@ -1,5 +1,3 @@
-# data_processing/vectorizor.py
-
 import math
 
 

@@ -1,5 +1,3 @@
-# system/recommender.py
-
 import random
 from data_processing.vectorizer import Vectorizor
 
